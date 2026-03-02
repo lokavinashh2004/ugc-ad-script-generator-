@@ -1,0 +1,19 @@
+# ── Secrets ────────────────────────────────────────────────────────────────
+# Never commit the real .env file — it contains your API keys
+.env
+
+# ── OS & Editor junk ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Node (if you ever add a build step) ───────────────────────────────────
+node_modules/
+dist/
+.cache/
+
+# ── IDE files ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Ad Director — Creative Video Script Generator</title>
+    <meta name="description"
+        content="Transform any product image into a professional advertisement concept with AI-powered creative direction." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="url(#lg1)" stroke-width="2" />
+                        <path d="M15 14l12 6-12 6V14z" fill="url(#lg2)" />
+                        <defs>
+                            <linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#a855f7" />
+                                <stop offset="100%" stop-color="#f59e0b" />
+                            </linearGradient>
+                            <linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#a855f7" />
+                                <stop offset="100%" stop-color="#f59e0b" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">AI<span class="logo-accent">Director</span></span>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                Powered by Groq AI
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App -->
+    <main class="main-container" id="app">
+
+        <!-- ===== STEP 1: Input Panel ===== -->
+        <section class="hero-section" id="inputSection">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <span class="tag-icon">🎬</span>
+                    Powered by Groq + Llama 4 Vision
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Your Product.</span>
+                    <span class="title-line gradient-text">Your Story.</span>
+                    <span class="title-line">Your Ad.</span>
+                </h1>
+                <p class="hero-sub">
+                    Upload a product image and let our AI creative director craft a cinematic
+                    advertisement concept — ready for TopView, TikTok &amp; Instagram.
+                </p>
+            </div>
+
+            <!-- Input Card -->
+            <div class="input-card" id="inputCard">
+
+                <!-- Product Image Upload -->
+                <div class="field-group">
+                    <label class="field-label">
+                        <span class="label-icon">📸</span> Product Image
+                        <span class="label-required">Required</span>
+                    </label>
+                    <div class="upload-zone" id="uploadZone"
+                        onclick="document.getElementById('productImageInput').click()">
+                        <div class="upload-inner" id="uploadInner">
+                            <div class="upload-icon-wrap">
+                                <svg class="upload-icon" viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="url(#uarrow)" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M8 36H40" stroke="url(#uline)" stroke-width="2.5" stroke-linecap="round" />
+                                    <defs>
+                                        <linearGradient id="uarrow" x1="16" y1="8" x2="32" y2="32"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#a855f7" />
+                                            <stop offset="1" stop-color="#f59e0b" />
+                                        </linearGradient>
+                                        <linearGradient id="uline" x1="8" y1="36" x2="40" y2="36"
+                                            gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#a855f7" />
+                                            <stop offset="1" stop-color="#f59e0b" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <p class="upload-title">Drop product image here</p>
+                            <p class="upload-sub">PNG, JPG, WEBP up to 10MB</p>
+                        </div>
+                        <img id="productPreview" class="preview-img hidden" alt="Product Preview" />
+                    </div>
+                    <input type="file" id="productImageInput" accept="image/*" class="hidden-input" />
+                </div>
+
+                <!-- Optional Fields Row -->
+                <div class="fields-row">
+                    <div class="field-group half">
+                        <label class="field-label">
+                            <span class="label-icon">🏷️</span> Product Name
+                            <span class="label-optional">Optional</span>
+                        </label>
+                        <input type="text" id="productName" class="text-input" placeholder="e.g. Nike Air Max 2025" />
+                    </div>
+                    <div class="field-group half">
+                        <label class="field-label">
+                            <span class="label-icon">📲</span> Platform
+                            <span class="label-optional">Optional</span>
+                        </label>
+                        <div class="select-wrap">
+                            <select id="platform" class="select-input">
+                                <option value="">Auto-Detect</option>
+                                <option value="TopView">TopView.ai</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="Instagram">Instagram Reels</option>
+                                <option value="YouTube Shorts">YouTube Shorts</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference Video Upload -->
+                <div class="field-group">
+                    <label class="field-label">
+                        <span class="label-icon">🎥</span> Reference Video
+                        <span class="label-optional">Optional — Style Analysis</span>
+                    </label>
+                    <div class="video-upload-zone" id="videoUploadZone"
+                        onclick="document.getElementById('refVideoInput').click()">
+                        <div class="video-upload-inner" id="videoUploadInner">
+                            <span class="video-upload-icon">🎞️</span>
+                            <div>
+                                <p class="upload-title small">Upload reference video</p>
+                                <p class="upload-sub">MP4, MOV up to 50MB — AI will match the style</p>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" id="refVideoInput" accept="video/*" class="hidden-input" />
+                </div>
+
+                <!-- API Key Field -->
+                <div class="field-group">
+                    <label class="field-label">
+                        <span class="label-icon">🔑</span> Groq API Key
+                        <span class="label-required">Required</span>
+                    </label>
+                    <div class="api-key-wrap">
+                        <input type="password" id="apiKey" class="text-input" placeholder="gsk_..." />
+                        <button class="eye-btn" id="eyeBtn" onclick="toggleApiKey()">👁️</button>
+                    </div>
+                    <p class="field-hint">
+                        Get your free key at
+                        <a href="https://console.groq.com/keys" target="_blank" class="hint-link">console.groq.com/keys
+                            →</a>
+                    </p>
+                </div>
+
+                <!-- AI Model Selector -->
+                <div class="field-group">
+                    <label class="field-label">
+                        <span class="label-icon">🧠</span> AI Model
+                        <span class="label-optional">Switch if rate limited</span>
+                    </label>
+                    <div class="select-wrap">
+                        <select id="modelSelect" class="select-input">
+                            <option value="meta-llama/llama-4-scout-17b-16e-instruct">🦙 Llama 4 Scout 17B Vision
+                                (Default)</option>
+                            <option value="meta-llama/llama-4-maverick-17b-128e-instruct">� Llama 4 Maverick 17B Vision
+                            </option>
+                            <option value="llama-3.2-11b-vision-preview">⚡ Llama 3.2 11B Vision (Fast)</option>
+                            <option value="llama-3.2-90b-vision-preview">🔥 Llama 3.2 90B Vision (Best Quality)</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                    <p class="field-hint">Each model has its own separate rate limit — switch if one is busy.</p>
+                </div>
+
+                <!-- Generate Button -->
+                <button class="generate-btn" id="generateBtn" onclick="generateAd()">
+                    <span class="btn-icon">🎬</span>
+                    <span class="btn-text">Direct My Ad</span>
+                    <span class="btn-shine"></span>
+                </button>
+
+                <!-- Error Box -->
+                <div class="error-box hidden" id="errorBox">
+                    <span class="error-icon">⚠️</span>
+                    <span id="errorMsg">Something went wrong.</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== STEP 2: Loading Screen ===== -->
+        <section class="loading-section hidden" id="loadingSection">
+            <div class="loading-card">
+                <div class="clapperboard-anim">
+                    <div class="clap-top">🎬</div>
+                    <div class="clap-lines">
+                        <div class="clap-line"></div>
+                        <div class="clap-line"></div>
+                        <div class="clap-line"></div>
+                        <div class="clap-line"></div>
+                    </div>
+                </div>
+                <h2 class="loading-title">Your <span class="gradient-text">Ad Director</span> is at work…</h2>
+                <div class="loading-steps" id="loadingSteps">
+                    <div class="lstep active" id="lstep1">
+                        <div class="lstep-dot"></div>
+                        <span>Analysing product...</span>
+                    </div>
+                    <div class="lstep" id="lstep2">
+                        <div class="lstep-dot"></div>
+                        <span>Building creative concept...</span>
+                    </div>
+                    <div class="lstep" id="lstep3">
+                        <div class="lstep-dot"></div>
+                        <span>Writing your ad script...</span>
+                    </div>
+                    <div class="lstep" id="lstep4">
+                        <div class="lstep-dot"></div>
+                        <span>Finalizing TopView prompt...</span>
+                    </div>
+                </div>
+                <div class="loading-bar-wrap">
+                    <div class="loading-bar" id="loadingBar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== STEP 3: Output Panel ===== -->
+        <section class="output-section hidden" id="outputSection">
+            <!-- Output Header -->
+            <div class="output-header">
+                <div class="output-header-left">
+                    <img id="outThumb" class="out-thumb" src="" alt="" />
+                    <div>
+                        <h2 class="output-title">Ad Concept Ready</h2>
+                        <p class="output-subtitle" id="outProductLabel">Your creative brief is below</p>
+                    </div>
+                </div>
+                <div class="output-header-actions">
+                    <button class="action-btn copy-all-btn" id="copyAllBtn" onclick="copyAll()">
+                        <span>📋</span> Copy All
+                    </button>
+                    <button class="action-btn new-btn" onclick="resetApp()">
+                        <span>🔄</span> New Product
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Blocks -->
+            <div class="output-grid" id="outputGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>AI Ad Director &copy; 2025 &nbsp;&middot;&nbsp; Powered by Groq &amp; Llama 4 Vision &nbsp;&middot;&nbsp;
+            Ready for TopView, TikTok &amp; Instagram</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
